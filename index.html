@@ -155,7 +155,7 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChang
 import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp }
   from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
-const BUILD = '20261221_1902';
+const BUILD = '20261221_2033';
 const TEAM = new URLSearchParams(location.search).get('t') || 'ma';
 const app = initializeApp({
   apiKey: "AIzaSyCmo9gyAFNfRaSR0GdyJ2BmamhpzfYuQGE",
@@ -210,8 +210,7 @@ const ctsOf = id => list('contacts').filter(c => !id || c.gp === id).sort((a, b)
 const ctLast = c => { let d = c.last || ''; list('meetings').forEach(m => { if((m.cts || []).includes(c.id) && (m.date || '') > d) d = m.date; }); return d; };
 const gpOwners = id => { const s = []; ctsOf(id).forEach(c => (c.owners || []).forEach(o => s.includes(o) || s.push(o))); assetsOf(id).filter(a => a.target).forEach(a => (a.owners || []).forEach(o => s.includes(o) || s.push(o))); return s; };
 const vis = () => boardGps().filter(g => (!G || g.i === G) && (F === 'all' || gpOwners(g.i).includes(F)));
-const fdl = g => (g.fd || []).map(f => f[0]).join(' · ') || 'No LP commitment';
-const kind = g => '<small>' + (g.lp ? 'LP' : 'Added') + '</small>';
+const kind = g => (g.lp ? '<small>LP</small>' : '');
 const meta = r => [r.yrs != null ? r.yrs.toFixed(1) + '년' : '', r.stake, r.val].filter(Boolean).join(' · ');
 const acts = () => { const cut = Date.now() - 7 * 864e5;
   return list('actions').filter(a => (!G || a.gp === G) && hit(a.owners) && (!a.done || (a.doneAt || 0) > cut))
@@ -222,12 +221,9 @@ const ddList = () => { const q = GQ.toLowerCase(); const on = {}; boardGps().for
   return L.gp.filter(g => !on[g.i] && (!q || (g.n + ' ' + (g.e || '')).toLowerCase().includes(q))).slice(0, 60).map(g =>
     '<button data-add="' + esc(g.i) + '"><span>' + esc(g.n) + '</span><small>' + g.pf.length + ' holdings</small></button>').join('') || '<div class="empty" style="padding:6px 8px">No match</div>'; };
 const optList = () => { const q = FQ.toLowerCase(); const bg = boardGps();
-  let h = q ? '' : '<button class="g' + (!G ? ' cur' : '') + '" data-pick="" style="margin-top:0"><span>All LP funds</span><small>' + bg.length + ' GPs</small></button>';
-  const one = g => { const gm = (g.n + ' ' + (g.e || '')).toLowerCase().includes(q); const fs = (g.fd || []).filter(f => !q || gm || f[0].toLowerCase().includes(q)); if(q && !gm && !fs.length) return '';
-    return '<button class="g' + (G === g.i && !FD ? ' cur' : '') + '" data-pick="' + esc(g.i) + '"><span>' + esc(g.n) + '</span><small>Exit Due ' + nDue(g.i) + '</small></button>' +
-      fs.map(f => '<button class="f' + (G === g.i && FD === f[0] ? ' cur' : '') + '" data-pick="' + esc(g.i) + '" data-fd="' + esc(f[0]) + '"><span>' + esc(f[0]) + '</span><small>' + esc(f[1]) + '</small></button>').join(''); };
-  h += bg.filter(g => g.lp).map(one).join('');
-  const ad = bg.filter(isAdded).map(one).join(''); if(ad) h += '<div class="lab">Added</div>' + ad;
+  let h = q ? '' : '<button class="g' + (!G ? ' cur' : '') + '" data-pick="" style="margin-top:0"><span>All GPs</span><small>' + bg.length + '</small></button>';
+  h += bg.filter(g => !q || (g.n + ' ' + (g.e || '')).toLowerCase().includes(q)).map(g =>
+    '<button class="g' + (G === g.i ? ' cur' : '') + '" data-pick="' + esc(g.i) + '"><span>' + esc(g.n) + '</span><small>' + (g.lp ? 'LP' : '') + '</small></button>').join('');
   return h || '<div class="empty" style="padding:6px 8px">No match</div>'; };
 
 const actions = () => { const r = acts();
@@ -235,7 +231,7 @@ const actions = () => { const r = acts();
   (r.map(a => '<div class="row' + (a.done ? ' done' : '') + '"><button class="ck" data-done="' + esc(a.id) + '" aria-label="Mark done"></button><span class="tx" data-edit="action" data-id="' + esc(a.id) + '"><b>' + esc(a.text) + '</b><span class="s" style="grid-column:auto">' +
     esc(a.gp ? gpName(a.gp) : 'General') + (a.gp ? ' · Last meeting ' + sd(lastMeet(a.gp)) : '') + '</span></span><span class="o">' + own(a.owners) + '</span></div>').join('') || '<div class="empty">No open items</div>') + '</div></section>'; };
 const cards = () => { const v = vis(); return '<section class="blk" id="s-coverage"><div class="sh"><h2>Coverage</h2><small>' + v.length + ' GPs</small></div>' + (v.length ? '<div class="cards">' +
-  v.map(g => '<button class="card" data-g="' + esc(g.i) + '"><div class="n">' + esc(g.n) + kind(g) + '</div><div class="f">' + esc(fdl(g)) + '</div>' +
+  v.map(g => '<button class="card" data-g="' + esc(g.i) + '"><div class="n">' + esc(g.n) + kind(g) + '</div><div class="f">' + esc(g.e && g.e !== g.n ? g.e : '') + '</div>' +
     '<div class="st"><div><b>' + nT(g.i) + '</b>Targets</div><div><b>' + nDue(g.i) + '</b>Exit Due</div><div><b>' + sd(lastMeet(g.i)) + '</b>Last Meeting</div></div><div class="o">' + own(gpOwners(g.i)) + '</div></button>').join('') + '</div>'
   : '<div class="panel"><div class="empty">No GPs for this owner yet</div></div>') + '</section>'; };
 const pfRow = r => { const a = r.a || {}; return '<div class="pf' + (a.hidden ? ' off' : '') + '"><b>' + esc(r.name) + '</b><span class="' + (r.due ? 'x' : '') + '">' + esc(meta(r) || (r.orphan ? 'not in ledger' : '')) + '</span>' +
@@ -252,14 +248,13 @@ const ctList = (id, w) => ctsOf(id).filter(c => hit(c.owners)).map(c => '<div cl
 const sec = (t, sub, act, body, id) => '<section' + (id ? ' id="' + id + '"' : '') + '><div class="sh"><h2>' + t + '</h2>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + (act ? '<button class="act" data-new="' + act[0] + '">' + act[1] + '</button>' : '') + '</div><div class="panel">' + body + '</div></section>';
 const detail = () => { const x = boardGps().find(g => g.i === G); const rows = pfRows(G).filter(r => !(r.a && r.a.hidden));
   return '<div id="s-funds" class="blk" style="display:grid;gap:16px;min-width:0"><div class="dh"><h2>' + esc(x.n) + kind(x) + '</h2><span style="font-size:12.5px;color:var(--mut)">' + own(gpOwners(G)) + '</span>' +
-    (isAdded(x) ? '<button class="back" data-rmgp="' + esc(G) + '" style="margin-left:auto">Remove GP</button>' : '') + '<button class="back" data-pick=""' + (isAdded(x) ? ' style="margin-left:0"' : '') + '>All LP funds</button></div>' +
-    ((x.fd || []).length ? '<div class="funds">' + x.fd.map(f => '<div class="' + (FD === f[0] ? 'cur' : '') + '">' + esc(f[0]) + '<small>' + esc(f[1]) + '</small></div>').join('') + '</div>' : '') +
+    (isAdded(x) ? '<button class="back" data-rmgp="' + esc(G) + '" style="margin-left:auto">Remove GP</button>' : '') + '<button class="back" data-pick=""' + (isAdded(x) ? ' style="margin-left:0"' : '') + '>All GPs</button></div>' +
     '<div class="cols">' + sec('Portfolio', rows.length + ' holdings · ' + nDue(G) + ' exit due', '', pfList(G), 's-portfolio') + sec('Meeting Log', '', ['meeting', 'Log meeting'], mtList(G), 's-meetings') + sec('Contacts', '', ['contact', 'Add contact'], ctList(G), 's-contacts') + '</div></div>'; };
 const targets = () => sec('Targets', G ? gpName(G) : 'across all GPs', '', boardGps().filter(g => !G || g.i === G).map(g => { const r = pfRows(g.i).filter(r => r.a && r.a.target && hit(r.a.owners));
   return r.length ? '<div class="grp">' + esc(g.n) + '</div>' + r.map(x => '<div class="pf"><b>' + esc(x.name) + '</b><span>' + esc(meta(x)) + '</span><button class="tg on" data-asset="' + esc(x.id) + '" data-agp="' + esc(g.i) + '">' + own(x.a.owners) + '</button>' + (x.a.memo ? '<small>' + esc(x.a.memo) + '</small>' : '') + '</div>').join('') : ''; }).join('') || '<div class="empty">No targets</div>');
 const jump = a => '<div class="jump">' + a.map(j => '<button data-j="' + j[0] + '">' + j[1] + '</button>').join('') + '</div>';
 const VIEW = {
-  overview: () => G ? jump([['actions','Action Items'],['funds','Funds'],['portfolio','Portfolio'],['meetings','Meeting Log'],['contacts','Contacts']]) + actions() + detail()
+  overview: () => G ? jump([['actions','Action Items'],['portfolio','Portfolio'],['meetings','Meeting Log'],['contacts','Contacts']]) + actions() + detail()
                     : jump([['actions','Action Items'],['coverage','Coverage']]) + actions() + cards(),
   targets: () => targets(),
   meetings: () => sec('Meeting Log', G ? gpName(G) : 'most recent first', ['meeting', 'Log meeting'], mtList(G, !G)),
@@ -285,8 +280,8 @@ function draw(){
   $('mcount').textContent = members().length + ' members';
   $('nav').innerHTML = [['overview','Overview'],['targets','Targets'],['meetings','Meetings'],['contacts','Contacts']].map(t => '<button class="' + (TAB === t[0] ? 'on' : '') + '" data-tab="' + t[0] + '">' + t[1] + '</button>').join('');
   $('flt').innerHTML = '<span>Owner</span>' + [{ id: 'all', name: 'All' }].concat(members()).map(m => '<button class="' + (F === m.id ? 'on' : '') + '" data-of="' + esc(m.id) + '">' + esc(m.name) + '</button>').join('');
-  if(!OPEN || !$('fq')) $('selw').innerHTML = '<button class="sel" data-sel="1"><i>Fund</i>' + (x ? '<b>' + esc(x.n) + '</b><span>' + esc(FD || fdl(x)) + '</span>' : '<b>All LP funds</b><span>' + boardGps().length + ' GPs</span>') + '<u>&#9662;</u></button>' +
-    (OPEN ? '<div class="pop"><input id="fq" placeholder="Search GP or fund" autocomplete="off"><div class="opts" id="opts">' + optList() + '</div></div>' : '');
+  if(!OPEN || !$('fq')) $('selw').innerHTML = '<button class="sel" data-sel="1"><i>GP</i>' + (x ? '<b>' + esc(x.n) + '</b><span>' + (x.lp ? 'LP' : '') + '</span>' : '<b>All GPs</b><span>' + boardGps().length + ' GPs</span>') + '<u>&#9662;</u></button>' +
+    (OPEN ? '<div class="pop"><input id="fq" placeholder="Search GP" autocomplete="off"><div class="opts" id="opts">' + optList() + '</div></div>' : '');
   else $('opts').innerHTML = optList();
   if(!ADD || !$('gq')) $('addw').innerHTML = '<button class="btn" data-addb="1">Add GP</button>' + (ADD ? '<div class="dd"><input id="gq" placeholder="Search GP database (' + L.gp.length + ')" autocomplete="off"><div class="ddl" id="ddl">' + ddList() + '</div></div>' : '');
   else $('ddl').innerHTML = ddList();
