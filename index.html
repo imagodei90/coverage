@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>M&amp;A Team Coverage</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131315'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='17' font-weight='700' text-anchor='middle' fill='%2357b0a9'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#0c0c0d;--surface:#131315;--soft:#1a1a1d;--fg:#ececee;--mut:#8c8c93;--dim:#5e5e65;--line:#232327;--acc:#57b0a9;
+--sans:"Inter",-apple-system,"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif;color-scheme:dark}
+:root[data-theme="light"]{--bg:#fafaf9;--surface:#ffffff;--soft:#f3f3f4;--fg:#1b1b1d;--mut:#6c6c74;--dim:#a2a2a9;--line:#e6e6e8;--acc:#0f7f78;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 var(--sans);font-variant-numeric:tabular-nums;
+  padding-block:calc(24px + env(safe-area-inset-top,0px)) calc(64px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+[hidden]{display:none!important}
+.wrap{max-width:1040px;margin:0 auto;display:grid;gap:28px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top h1{font-size:18px;font-weight:600;letter-spacing:-.01em;margin:0}
+.top .m{color:var(--mut);font-size:12.5px;margin-left:auto}
+.btn{font-size:12.5px;font-weight:500;padding:6px 12px;border:1px solid var(--line);border-radius:7px;color:var(--fg)}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.btn.pri:hover{opacity:.9;background:var(--fg)}
+.nav{display:flex;gap:22px;border-bottom:1px solid var(--line);overflow-x:auto}
+.nav button{padding:0 0 10px;font-size:13.5px;color:var(--mut);border-bottom:1.5px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.nav button.on{color:var(--fg);border-bottom-color:var(--fg)}
+.scope{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
+.selw{position:relative;flex:1 1 320px;max-width:460px;min-width:0}
+.sel{width:100%;display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);text-align:left}
+.sel:hover{border-color:var(--dim)}
+.sel i{font-style:normal;font-size:11px;color:var(--dim);flex:none}
+.sel b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.sel span{color:var(--mut);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.sel u{text-decoration:none;color:var(--mut);margin-left:auto;flex:none;font-size:11px}
+.flt{display:flex;align-items:center;gap:4px;font-size:12.5px;color:var(--mut);flex-wrap:wrap}
+.flt span{margin-right:6px}
+.flt button{padding:3px 10px;border-radius:6px;color:var(--mut)}
+.flt button.on{background:var(--soft);color:var(--fg)}
+.head{display:grid;gap:14px}
+.pop{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:6;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px;display:grid;gap:6px;box-shadow:0 12px 32px rgba(0,0,0,.28)}
+input,textarea,select{font:14px var(--sans);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px 10px;width:100%;min-width:0}
+textarea{resize:vertical;min-height:84px;line-height:1.5}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--dim)}
+.opts{max-height:min(56vh,420px);overflow-y:auto;display:grid}
+.opts button{display:flex;justify-content:space-between;align-items:baseline;gap:10px;text-align:left;padding:6px 8px;border-radius:6px;font-size:13px}
+.opts button:hover{background:var(--soft)}
+.opts button small{font-size:11.5px;color:var(--dim);white-space:nowrap}
+.opts .g{font-weight:600;margin-top:6px}
+.opts .f{padding-left:20px;color:var(--mut)}
+.opts .cur{color:var(--acc)}
+.opts .lab{font-size:11px;color:var(--dim);padding:10px 8px 0}
+.blk{border-top:1px solid var(--line);padding-top:24px;scroll-margin-top:52px}
+.jump{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:-12px 0 -16px}
+.jump button{font-size:12.5px;color:var(--mut);padding:4px 11px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+.jump button:hover{color:var(--fg);border-color:var(--dim)}
+.cols section{scroll-margin-top:52px}
+section{display:grid;gap:10px;min-width:0}
+.sh{display:flex;align-items:baseline;gap:8px}
+.sh h2{font-size:15px;font-weight:600;margin:0;letter-spacing:-.005em}
+.cols .sh h2{font-size:13.5px}
+.sh small{font-size:12px;color:var(--dim)}
+.sh .act{margin-left:auto;font-size:12px;color:var(--mut)}
+.sh .act:hover{color:var(--fg)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:2px 16px;min-width:0}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row.plain{grid-template-columns:1fr auto;cursor:pointer}
+.row b{font-weight:500;font-size:14px;min-width:0;overflow-wrap:anywhere}
+.row .o{font-size:12px;color:var(--mut);white-space:nowrap;padding-top:2px}
+.row .s{font-size:12px;color:var(--dim);grid-column:2/4;overflow-wrap:anywhere}
+.row.plain .s{grid-column:1/3}
+.row p{margin:2px 0 0;font-size:13px;color:var(--mut);grid-column:1/3;white-space:pre-wrap;overflow-wrap:anywhere}
+.row .nx{font-size:12px;color:var(--mut);grid-column:1/3}
+.row .nx i{font-style:normal;color:var(--dim);margin-right:6px}
+.row .tx{cursor:pointer;display:grid;gap:2px;min-width:0}
+.ck{width:16px;height:16px;border:1px solid var(--dim);border-radius:50%;margin-top:3px}
+.done b{color:var(--dim);text-decoration:line-through}
+.done .ck{background:var(--dim);border-color:var(--dim)}
+.empty{padding:14px 0;font-size:12.5px;color:var(--dim)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:10px;text-align:left;min-width:0;align-content:start}
+.card:hover{border-color:var(--dim)}
+.card .n{font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.card .n small,.dh small{font-weight:400;font-size:11.5px;color:var(--dim);margin-left:6px}
+.card .f{font-size:12px;color:var(--mut);margin-top:-8px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.st div{font-size:11px;color:var(--dim)}
+.st b{display:block;font-size:15px;font-weight:500;color:var(--fg)}
+.card .o{font-size:12px;color:var(--mut)}
+.dh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.dh h2{font-size:17px;font-weight:600;margin:0}
+.dh .back{margin-left:auto;font-size:12px;color:var(--mut)}
+.dh .back:hover{color:var(--fg)}
+.funds{display:flex;gap:8px;flex-wrap:wrap}
+.funds div{border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:13px;font-weight:500}
+.funds div small{display:block;font-weight:400;font-size:11.5px;color:var(--dim)}
+.funds div.cur{border-color:var(--acc)}
+.cols{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:16px;align-items:start}
+.pf{display:grid;grid-template-columns:1fr auto auto;gap:2px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:13.5px}
+.pf:first-child{border-top:0}
+.pf b{font-weight:500;min-width:0;overflow-wrap:anywhere}
+.pf span{font-size:12px;color:var(--mut);white-space:nowrap}
+.pf span.x{color:var(--fg)}
+.pf small{grid-column:1/4;font-size:12px;color:var(--dim);overflow-wrap:anywhere}
+.pf.off b{color:var(--dim)}
+.tg{font-size:12px;color:var(--dim);padding:2px 8px;border:1px solid transparent;border-radius:6px;white-space:nowrap}
+.tg:hover{color:var(--fg)}
+.tg.on{color:var(--acc);border-color:var(--acc)}
+.more{font-size:12px;color:var(--mut);padding:10px 0;border-top:1px solid var(--line);width:100%;text-align:left}
+.grp{font-size:12px;color:var(--mut);padding:14px 0 2px}
+.grp:first-child{padding-top:10px}
+.addw{position:relative}
+.dd{position:absolute;right:0;top:calc(100% + 6px);z-index:7;width:300px;max-width:82vw;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px;display:grid;gap:6px;box-shadow:0 12px 32px rgba(0,0,0,.28)}
+.ddl{max-height:260px;overflow-y:auto;display:grid}
+.ddl button{text-align:left;padding:7px 8px;border-radius:6px;font-size:13px;display:flex;justify-content:space-between;gap:8px}
+.ddl button small{color:var(--dim);font-size:11.5px;white-space:nowrap}
+.ddl button:hover{background:var(--soft)}
+.foot{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:12px;color:var(--dim);border-top:1px solid var(--line);padding-top:16px}
+.foot button{color:var(--mut)}
+.foot button:hover{color:var(--fg)}
+.gate{min-height:60vh;display:grid;place-content:center;justify-items:start;gap:14px;max-width:360px;margin:0 auto}
+.gate h1{font-size:20px;font-weight:600;margin:0}
+.gate p{margin:0;color:var(--mut);font-size:13px}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px}
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:12px;width:min(480px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;padding:18px;display:grid;gap:14px}
+.sheet h3{margin:0;font-size:15px;font-weight:600}
+.fld{display:grid;gap:5px}
+.fld>span{font-size:12px;color:var(--mut)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.picks{display:flex;gap:6px;flex-wrap:wrap}
+.picks label{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:7px;cursor:pointer}
+.picks input{width:auto;margin:0;accent-color:var(--acc)}
+.sbtn{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sbtn .del{margin-right:auto;font-size:12.5px;color:var(--mut)}
+.mrow{display:grid;grid-template-columns:1fr 1.4fr auto;gap:8px;align-items:center}
+.mrow button{font-size:12px;color:var(--mut)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);font-size:12.5px;padding:8px 14px;border-radius:8px;z-index:30;max-width:90vw}
+@media (max-width:860px){.cols{grid-template-columns:1fr}}
+@media (max-width:480px){.ov{place-items:end center;padding:0}.sheet{width:100%;border-radius:14px 14px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));max-height:92dvh}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><div class="gate"><p>Loading…</p></div></div>
+<div id="sheet"></div>
+<div id="toast" hidden></div>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence }
+  from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp }
+  from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+const BUILD = '20261221_1902';
+const TEAM = new URLSearchParams(location.search).get('t') || 'ma';
+const app = initializeApp({
+  apiKey: "AIzaSyCmo9gyAFNfRaSR0GdyJ2BmamhpzfYuQGE",
+  authDomain: "routine-log-7d91b.firebaseapp.com",
+  projectId: "routine-log-7d91b",
+  storageBucket: "routine-log-7d91b.firebasestorage.app",
+  messagingSenderId: "271884499594",
+  appId: "1:271884499594:web:12217347b04ab2448d8b73"
+});
+const auth = getAuth(app);
+setPersistence(auth, browserLocalPersistence);
+const db = getFirestore(app);
+window.__cov = { auth, db };
+
+const COLS = ['gps', 'assets', 'meetings', 'contacts', 'actions'];
+let L = null, GPX = {}, USER = null, READY = false, TD = null, DENIED = false, UNSUB = [];
+const C = { gps: {}, assets: {}, meetings: {}, contacts: {}, actions: {} };
+let TAB = 'overview', G = '', FD = '', F = 'all', ADD = false, OPEN = false, FQ = '', GQ = '', SHOWOFF = false, SHEET = null;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const sd = d => d ? (d.slice(0, 4) === today().slice(0, 4) ? '' : d.slice(2, 4) + '.') + d.slice(5).replace('-', '.') : '—';
+let toastT = 0;
+const toast = m => { const t = $('toast'); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); };
+const fail = e => { console.error(e); toast('Not saved: ' + (e && e.code ? e.code : 'error')); };
+
+// ---- team / members
+const members = () => (TD && TD.members) || [];
+const meM = () => { const e = ((USER && USER.email) || '').toLowerCase(); return members().find(m => (m.email || '').toLowerCase() === e) || null; };
+const meId = () => (meM() || {}).id || '';
+const isOwner = () => !!(TD && USER && TD.owner === USER.uid);
+const mname = id => { const m = members().find(m => m.id === id); return m ? m.name : ''; };
+const own = ids => { const a = (ids || []).map(mname).filter(Boolean); return a.length ? a.map(esc).join(' · ') : 'Unassigned'; };
+const hit = ids => F === 'all' || (ids || []).includes(F);
+
+// ---- ledger + team records
+const list = c => Object.values(C[c]);
+const gpName = id => (GPX[id] || {}).n || (C.gps[id] || {}).n || id;
+const boardGps = () => { const a = L.gp.filter(g => g.lp); list('gps').forEach(x => { if(!a.find(g => g.i === x.id)) a.push(GPX[x.id] || { i: x.id, n: x.n || x.id, e: '', lp: 0, fd: [], pf: [] }); }); return a; };
+const isAdded = g => !g.lp;
+const assetsOf = id => list('assets').filter(a => a.gp === id);
+const pfRows = id => { const g = GPX[id] || { pf: [] }; const seen = {};
+  const rows = g.pf.map(p => { seen[p[0]] = 1; return { id: p[0], name: p[1], yrs: p[2], stake: p[3], val: p[4], due: p[5], a: C.assets[p[0]] || null }; });
+  assetsOf(id).forEach(a => { if(!seen[a.id]) rows.push({ id: a.id, name: a.name, yrs: null, stake: '', val: '', due: 0, a, orphan: 1 }); });
+  return rows; };
+const nT = id => assetsOf(id).filter(a => a.target).length;
+const nDue = id => pfRows(id).filter(r => r.due && !(r.a && r.a.hidden)).length;
+const meetsOf = id => list('meetings').filter(m => !id || m.gp === id).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+const lastMeet = id => (meetsOf(id)[0] || {}).date || '';
+const ctsOf = id => list('contacts').filter(c => !id || c.gp === id).sort((a, b) => (a.name || '').localeCompare(b.name || '', 'ko'));
+const ctLast = c => { let d = c.last || ''; list('meetings').forEach(m => { if((m.cts || []).includes(c.id) && (m.date || '') > d) d = m.date; }); return d; };
+const gpOwners = id => { const s = []; ctsOf(id).forEach(c => (c.owners || []).forEach(o => s.includes(o) || s.push(o))); assetsOf(id).filter(a => a.target).forEach(a => (a.owners || []).forEach(o => s.includes(o) || s.push(o))); return s; };
+const vis = () => boardGps().filter(g => (!G || g.i === G) && (F === 'all' || gpOwners(g.i).includes(F)));
+const fdl = g => (g.fd || []).map(f => f[0]).join(' · ') || 'No LP commitment';
+const kind = g => '<small>' + (g.lp ? 'LP' : 'Added') + '</small>';
+const meta = r => [r.yrs != null ? r.yrs.toFixed(1) + '년' : '', r.stake, r.val].filter(Boolean).join(' · ');
+const acts = () => { const cut = Date.now() - 7 * 864e5;
+  return list('actions').filter(a => (!G || a.gp === G) && hit(a.owners) && (!a.done || (a.doneAt || 0) > cut))
+    .sort((a, b) => (a.done ? 1 : 0) - (b.done ? 1 : 0) || (b.at && b.at.seconds || 9e12) - (a.at && a.at.seconds || 9e12)); };
+
+// ---- pieces
+const ddList = () => { const q = GQ.toLowerCase(); const on = {}; boardGps().forEach(g => on[g.i] = 1);
+  return L.gp.filter(g => !on[g.i] && (!q || (g.n + ' ' + (g.e || '')).toLowerCase().includes(q))).slice(0, 60).map(g =>
+    '<button data-add="' + esc(g.i) + '"><span>' + esc(g.n) + '</span><small>' + g.pf.length + ' holdings</small></button>').join('') || '<div class="empty" style="padding:6px 8px">No match</div>'; };
+const optList = () => { const q = FQ.toLowerCase(); const bg = boardGps();
+  let h = q ? '' : '<button class="g' + (!G ? ' cur' : '') + '" data-pick="" style="margin-top:0"><span>All LP funds</span><small>' + bg.length + ' GPs</small></button>';
+  const one = g => { const gm = (g.n + ' ' + (g.e || '')).toLowerCase().includes(q); const fs = (g.fd || []).filter(f => !q || gm || f[0].toLowerCase().includes(q)); if(q && !gm && !fs.length) return '';
+    return '<button class="g' + (G === g.i && !FD ? ' cur' : '') + '" data-pick="' + esc(g.i) + '"><span>' + esc(g.n) + '</span><small>Exit Due ' + nDue(g.i) + '</small></button>' +
+      fs.map(f => '<button class="f' + (G === g.i && FD === f[0] ? ' cur' : '') + '" data-pick="' + esc(g.i) + '" data-fd="' + esc(f[0]) + '"><span>' + esc(f[0]) + '</span><small>' + esc(f[1]) + '</small></button>').join(''); };
+  h += bg.filter(g => g.lp).map(one).join('');
+  const ad = bg.filter(isAdded).map(one).join(''); if(ad) h += '<div class="lab">Added</div>' + ad;
+  return h || '<div class="empty" style="padding:6px 8px">No match</div>'; };
+
+const actions = () => { const r = acts();
+  return '<section class="blk" id="s-actions"><div class="sh"><h2>Action Items</h2><small>' + r.filter(a => !a.done).length + ' open</small><button class="act" data-new="action">Add item</button></div><div class="panel">' +
+  (r.map(a => '<div class="row' + (a.done ? ' done' : '') + '"><button class="ck" data-done="' + esc(a.id) + '" aria-label="Mark done"></button><span class="tx" data-edit="action" data-id="' + esc(a.id) + '"><b>' + esc(a.text) + '</b><span class="s" style="grid-column:auto">' +
+    esc(a.gp ? gpName(a.gp) : 'General') + (a.gp ? ' · Last meeting ' + sd(lastMeet(a.gp)) : '') + '</span></span><span class="o">' + own(a.owners) + '</span></div>').join('') || '<div class="empty">No open items</div>') + '</div></section>'; };
+const cards = () => { const v = vis(); return '<section class="blk" id="s-coverage"><div class="sh"><h2>Coverage</h2><small>' + v.length + ' GPs</small></div>' + (v.length ? '<div class="cards">' +
+  v.map(g => '<button class="card" data-g="' + esc(g.i) + '"><div class="n">' + esc(g.n) + kind(g) + '</div><div class="f">' + esc(fdl(g)) + '</div>' +
+    '<div class="st"><div><b>' + nT(g.i) + '</b>Targets</div><div><b>' + nDue(g.i) + '</b>Exit Due</div><div><b>' + sd(lastMeet(g.i)) + '</b>Last Meeting</div></div><div class="o">' + own(gpOwners(g.i)) + '</div></button>').join('') + '</div>'
+  : '<div class="panel"><div class="empty">No GPs for this owner yet</div></div>') + '</section>'; };
+const pfRow = r => { const a = r.a || {}; return '<div class="pf' + (a.hidden ? ' off' : '') + '"><b>' + esc(r.name) + '</b><span class="' + (r.due ? 'x' : '') + '">' + esc(meta(r) || (r.orphan ? 'not in ledger' : '')) + '</span>' +
+  '<button class="tg' + (a.target ? ' on' : '') + '" data-asset="' + esc(r.id) + '">' + (a.target ? 'Target' : a.hidden ? 'Exited' : 'Add') + '</button>' +
+  (a.target || a.memo ? '<small>' + (a.target ? own(a.owners) : '') + (a.target && a.memo ? ' · ' : '') + esc(a.memo || '') + '</small>' : '') + '</div>'; };
+const pfList = id => { const rows = pfRows(id), on = rows.filter(r => !(r.a && r.a.hidden)), off = rows.filter(r => r.a && r.a.hidden);
+  return (on.map(pfRow).join('') || '<div class="empty">No holdings in the ledger</div>') +
+    (off.length ? '<button class="more" data-off="1">' + (SHOWOFF ? 'Hide' : 'Show') + ' exited · ' + off.length + '</button>' + (SHOWOFF ? off.map(pfRow).join('') : '') : ''); };
+const mtList = (id, w) => meetsOf(id).filter(m => hit(m.att)).map(m => { const cs = (m.cts || []).map(x => (C.contacts[x] || {}).name).filter(Boolean).concat(m.with ? [m.with] : []);
+  return '<div class="row plain" data-edit="meeting" data-id="' + esc(m.id) + '"><b>' + sd(m.date) + (w ? ' · ' + esc(gpName(m.gp)) : '') + '</b><span class="o">' + own(m.att) +
+  '</span><span class="s">' + esc([m.mode].concat(cs).filter(Boolean).join(' · ')) + '</span>' + (m.notes ? '<p>' + esc(m.notes) + '</p>' : '') + (m.next ? '<span class="nx"><i>Next</i>' + esc(m.next) + '</span>' : '') + '</div>'; }).join('') || '<div class="empty">No meetings logged</div>';
+const ctList = (id, w) => ctsOf(id).filter(c => hit(c.owners)).map(c => '<div class="row plain" data-edit="contact" data-id="' + esc(c.id) + '"><b>' + esc(c.name) + (c.title ? ' <span style="font-weight:400;color:var(--mut)">' + esc(c.title) + '</span>' : '') + '</b><span class="o">' + own(c.owners) + '</span><span class="s">' +
+  esc([w ? gpName(c.gp) : '', c.note, 'Last contact ' + sd(ctLast(c))].filter(Boolean).join(' · ')) + '</span></div>').join('') || '<div class="empty">No contacts</div>';
+const sec = (t, sub, act, body, id) => '<section' + (id ? ' id="' + id + '"' : '') + '><div class="sh"><h2>' + t + '</h2>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + (act ? '<button class="act" data-new="' + act[0] + '">' + act[1] + '</button>' : '') + '</div><div class="panel">' + body + '</div></section>';
+const detail = () => { const x = boardGps().find(g => g.i === G); const rows = pfRows(G).filter(r => !(r.a && r.a.hidden));
+  return '<div id="s-funds" class="blk" style="display:grid;gap:16px;min-width:0"><div class="dh"><h2>' + esc(x.n) + kind(x) + '</h2><span style="font-size:12.5px;color:var(--mut)">' + own(gpOwners(G)) + '</span>' +
+    (isAdded(x) ? '<button class="back" data-rmgp="' + esc(G) + '" style="margin-left:auto">Remove GP</button>' : '') + '<button class="back" data-pick=""' + (isAdded(x) ? ' style="margin-left:0"' : '') + '>All LP funds</button></div>' +
+    ((x.fd || []).length ? '<div class="funds">' + x.fd.map(f => '<div class="' + (FD === f[0] ? 'cur' : '') + '">' + esc(f[0]) + '<small>' + esc(f[1]) + '</small></div>').join('') + '</div>' : '') +
+    '<div class="cols">' + sec('Portfolio', rows.length + ' holdings · ' + nDue(G) + ' exit due', '', pfList(G), 's-portfolio') + sec('Meeting Log', '', ['meeting', 'Log meeting'], mtList(G), 's-meetings') + sec('Contacts', '', ['contact', 'Add contact'], ctList(G), 's-contacts') + '</div></div>'; };
+const targets = () => sec('Targets', G ? gpName(G) : 'across all GPs', '', boardGps().filter(g => !G || g.i === G).map(g => { const r = pfRows(g.i).filter(r => r.a && r.a.target && hit(r.a.owners));
+  return r.length ? '<div class="grp">' + esc(g.n) + '</div>' + r.map(x => '<div class="pf"><b>' + esc(x.name) + '</b><span>' + esc(meta(x)) + '</span><button class="tg on" data-asset="' + esc(x.id) + '" data-agp="' + esc(g.i) + '">' + own(x.a.owners) + '</button>' + (x.a.memo ? '<small>' + esc(x.a.memo) + '</small>' : '') + '</div>').join('') : ''; }).join('') || '<div class="empty">No targets</div>');
+const jump = a => '<div class="jump">' + a.map(j => '<button data-j="' + j[0] + '">' + j[1] + '</button>').join('') + '</div>';
+const VIEW = {
+  overview: () => G ? jump([['actions','Action Items'],['funds','Funds'],['portfolio','Portfolio'],['meetings','Meeting Log'],['contacts','Contacts']]) + actions() + detail()
+                    : jump([['actions','Action Items'],['coverage','Coverage']]) + actions() + cards(),
+  targets: () => targets(),
+  meetings: () => sec('Meeting Log', G ? gpName(G) : 'most recent first', ['meeting', 'Log meeting'], mtList(G, !G)),
+  contacts: () => sec('Contacts', G ? gpName(G) : 'all GPs', ['contact', 'Add contact'], ctList(G, !G))
+};
+
+// ---- shell
+function shell(){
+  $('app').innerHTML = '<div class="head"><div class="top"><h1>M&amp;A Team Coverage</h1><span class="m" id="mcount"></span><div class="addw" id="addw"></div></div>' +
+    '<div class="nav" id="nav"></div><div class="scope"><div class="selw" id="selw"></div><div class="flt" id="flt"></div></div></div>' +
+    '<div id="stage" style="display:grid;gap:32px;min-width:0"></div><div class="foot" id="foot"></div>';
+}
+function gate(h){ $('app').innerHTML = '<div class="gate">' + h + '</div>'; }
+function draw(){
+  if(!READY || !L) return gate('<p>Loading…</p>');
+  if(!USER) return gate('<h1>M&amp;A Team Coverage</h1><p>Members only. Sign in with your Google account.</p><button class="btn pri" data-in="1">Sign in with Google</button>');
+  if(DENIED) return gate('<h1>No access</h1><p>' + esc(USER.email) + ' is not on the member list. Ask the board owner to add this account.</p><button class="btn" data-out="1">Sign out</button>');
+  if(!TD) return gate('<p>Loading…</p>');
+  if(!$('stage')) shell();
+  if(G && !boardGps().find(g => g.i === G)) G = FD = '';
+  if(F !== 'all' && !members().find(m => m.id === F)) F = 'all';
+  const x = boardGps().find(g => g.i === G);
+  $('mcount').textContent = members().length + ' members';
+  $('nav').innerHTML = [['overview','Overview'],['targets','Targets'],['meetings','Meetings'],['contacts','Contacts']].map(t => '<button class="' + (TAB === t[0] ? 'on' : '') + '" data-tab="' + t[0] + '">' + t[1] + '</button>').join('');
+  $('flt').innerHTML = '<span>Owner</span>' + [{ id: 'all', name: 'All' }].concat(members()).map(m => '<button class="' + (F === m.id ? 'on' : '') + '" data-of="' + esc(m.id) + '">' + esc(m.name) + '</button>').join('');
+  if(!OPEN || !$('fq')) $('selw').innerHTML = '<button class="sel" data-sel="1"><i>Fund</i>' + (x ? '<b>' + esc(x.n) + '</b><span>' + esc(FD || fdl(x)) + '</span>' : '<b>All LP funds</b><span>' + boardGps().length + ' GPs</span>') + '<u>&#9662;</u></button>' +
+    (OPEN ? '<div class="pop"><input id="fq" placeholder="Search GP or fund" autocomplete="off"><div class="opts" id="opts">' + optList() + '</div></div>' : '');
+  else $('opts').innerHTML = optList();
+  if(!ADD || !$('gq')) $('addw').innerHTML = '<button class="btn" data-addb="1">Add GP</button>' + (ADD ? '<div class="dd"><input id="gq" placeholder="Search GP database (' + L.gp.length + ')" autocomplete="off"><div class="ddl" id="ddl">' + ddList() + '</div></div>' : '');
+  else $('ddl').innerHTML = ddList();
+  $('stage').innerHTML = VIEW[TAB]();
+  $('foot').innerHTML = '<span>' + esc((meM() || {}).name || USER.email) + '</span>' + (isOwner() ? '<button data-new="members">Members</button>' : '') +
+    '<button data-thm="1">' + (document.documentElement.dataset.theme === 'light' ? 'Dark' : 'Light') + ' mode</button><button data-out="1">Sign out</button><span>Ledger ' + esc(L.built || '') + ' · ' + BUILD + '</span>';
+}
+const focusPop = () => { const q = $(ADD ? 'gq' : OPEN ? 'fq' : '-'); if(q) q.focus(); };
+
+// ---- sheets
+const picks = (name, sel) => '<div class="picks">' + members().map(m => '<label><input type="checkbox" name="' + name + '" value="' + esc(m.id) + '"' + ((sel || []).includes(m.id) ? ' checked' : '') + '>' + esc(m.name) + '</label>').join('') + '</div>';
+const gpSel = (cur, any) => '<select id="f-gp">' + (any ? '<option value="">General (no GP)</option>' : '') + boardGps().map(g => '<option value="' + esc(g.i) + '"' + (g.i === cur ? ' selected' : '') + '>' + esc(g.n) + '</option>').join('') + '</select>';
+const fld = (l, h) => '<label class="fld"><span>' + l + '</span>' + h + '</label>';
+const fldd = (l, h) => '<div class="fld"><span>' + l + '</span>' + h + '</div>';
+const sbtn = (kind, isNew) => '<div class="sbtn">' + (isNew ? '<span class="del"></span>' : '<button class="del" data-del="' + kind + '">Delete</button>') + '<button class="btn" data-close="1">Cancel</button><button class="btn pri" data-save="' + kind + '">Save</button></div>';
+const ctPicks = (gp, sel) => { const cs = ctsOf(gp); return cs.length ? '<div class="picks">' + cs.map(c => '<label><input type="checkbox" name="cts" value="' + esc(c.id) + '"' + ((sel || []).includes(c.id) ? ' checked' : '') + '>' + esc(c.name) + '</label>').join('') + '</div>' : ''; };
+const SH = {
+  meeting: s => { const m = s.d; return '<h3>' + (s.id ? 'Edit meeting' : 'Log meeting') + '</h3><div class="two">' + fld('Date', '<input type="date" id="f-date" value="' + esc(m.date || today()) + '">') +
+    fld('Type', '<select id="f-mode">' + ['In person','Call','Video','Email'].map(o => '<option' + (m.mode === o ? ' selected' : '') + '>' + o + '</option>').join('') + '</select>') + '</div>' +
+    fld('GP', gpSel(m.gp || G)) + fldd('Our side', picks('att', m.att || [meId()])) +
+    fldd('Met with', '<div id="f-ctw">' + ctPicks(m.gp || G || (boardGps()[0] || {}).i, m.cts) + '</div><input id="f-with" placeholder="Other names, titles" value="' + esc(m.with || '') + '">') +
+    fld('Notes', '<textarea id="f-notes">' + esc(m.notes || '') + '</textarea>') +
+    fld('Next step' + (s.id ? '' : ' (added to Action Items)'), '<input id="f-next" value="' + esc(m.next || '') + '">') + sbtn('meeting', !s.id); },
+  contact: s => { const c = s.d; return '<h3>' + (s.id ? 'Edit contact' : 'Add contact') + '</h3>' + fld('GP', gpSel(c.gp || G)) +
+    '<div class="two">' + fld('Name', '<input id="f-name" value="' + esc(c.name || '') + '">') + fld('Title', '<input id="f-title" value="' + esc(c.title || '') + '">') + '</div>' +
+    fldd('Owner', picks('own', c.owners || [meId()])) + fld('Role / note', '<input id="f-note" value="' + esc(c.note || '') + '">') +
+    '<div class="two">' + fld('Phone', '<input id="f-phone" value="' + esc(c.phone || '') + '">') + fld('Email', '<input id="f-mail" value="' + esc(c.mail || '') + '">') + '</div>' +
+    fld('Last contact', '<input type="date" id="f-last" value="' + esc(c.last || '') + '">') + sbtn('contact', !s.id); },
+  action: s => { const a = s.d; return '<h3>' + (s.id ? 'Edit action item' : 'Add action item') + '</h3>' + fld('Item', '<input id="f-text" value="' + esc(a.text || '') + '">') +
+    fld('GP', gpSel(s.id ? a.gp : (a.gp || G), 1)) + fldd('Owner', picks('own', a.owners || [meId()])) + sbtn('action', !s.id); },
+  asset: s => { const a = s.d; return '<h3>' + esc(s.name) + '</h3><p style="margin:-8px 0 0;font-size:12.5px;color:var(--mut)">' + esc(gpName(s.gp)) + '</p>' +
+    fldd('Target owner', picks('own', a.owners || [meId()])) + fld('Memo', '<textarea id="f-memo" style="min-height:64px">' + esc(a.memo || '') + '</textarea>') +
+    '<div class="sbtn"><button class="del" data-save="asset-off">' + (a.hidden ? 'Restore to portfolio' : 'Mark as exited') + '</button>' + (a.target ? '<button class="btn" data-save="asset-un">Remove target</button>' : '<button class="btn" data-close="1">Cancel</button>') +
+    '<button class="btn pri" data-save="asset">' + (a.target ? 'Save' : 'Set as target') + '</button></div>'; },
+  members: s => '<h3>Members</h3><p style="margin:-8px 0 0;font-size:12.5px;color:var(--mut)">A member signs in with the Google account entered here. Leave the email empty to add a name first.</p><div id="f-mem" style="display:grid;gap:8px">' +
+    s.d.map((m, i) => '<div class="mrow"><input data-mn="' + i + '" placeholder="Name" value="' + esc(m.name) + '"><input data-me="' + i + '" placeholder="Google account email" value="' + esc(m.email || '') + '"' + (m.id === meId() ? ' disabled' : '') + '>' +
+      (m.id === meId() ? '<span style="font-size:12px;color:var(--dim)">Owner</span>' : '<button data-mrm="' + i + '">Remove</button>') + '</div>').join('') + '</div>' +
+    '<div class="sbtn"><button class="del" data-madd="1">Add member</button><button class="btn" data-close="1">Cancel</button><button class="btn pri" data-save="members">Save</button></div>',
+  rmgp: s => '<h3>Remove ' + esc(gpName(s.gp)) + '?</h3><p style="margin:-6px 0 0;font-size:13px;color:var(--mut)">The GP leaves the board. Its meetings, contacts and targets stay saved and come back if the GP is added again.</p><div class="sbtn"><span class="del"></span><button class="btn" data-close="1">Cancel</button><button class="btn pri" data-save="rmgp">Remove</button></div>'
+};
+function openSheet(s){ SHEET = s; drawSheet(); }
+function drawSheet(){ $('sheet').innerHTML = SHEET ? '<div class="ov"><div class="sheet">' + SH[SHEET.kind](SHEET) + '</div></div>' : ''; }
+const closeSheet = () => { SHEET = null; drawSheet(); };
+const val = id => ($(id) ? $(id).value.trim() : '');
+const chk = n => [...document.querySelectorAll('#sheet input[name="' + n + '"]:checked')].map(x => x.value);
+const col = c => collection(db, 'teams', TEAM, c);
+const ref = (c, id) => doc(db, 'teams', TEAM, c, id);
+const stamp = () => ({ by: meId() || USER.uid, at: serverTimestamp() });
+const memSync = () => { document.querySelectorAll('#f-mem [data-mn]').forEach(x => SHEET.d[+x.dataset.mn].name = x.value); document.querySelectorAll('#f-mem [data-me]').forEach(x => SHEET.d[+x.dataset.me].email = x.value); };
+
+async function save(kind){
+  const s = SHEET;
+  try{
+    if(kind === 'meeting'){
+      const gp = val('f-gp'), date = val('f-date'); if(!gp || !date) return toast('Date and GP are required');
+      const d = { gp, gpn: gpName(gp), date, mode: val('f-mode'), att: chk('att'), cts: chk('cts'), with: val('f-with'), notes: val('f-notes'), next: val('f-next'), ...stamp() };
+      closeSheet();
+      if(s.id) await updateDoc(ref('meetings', s.id), d);
+      else { const r = await addDoc(col('meetings'), d); if(d.next) await addDoc(col('actions'), { gp, gpn: d.gpn, text: d.next, owners: d.att, done: false, meeting: r.id, ...stamp() }); }
+    } else if(kind === 'contact'){
+      const gp = val('f-gp'), name = val('f-name'); if(!gp || !name) return toast('GP and name are required');
+      const d = { gp, gpn: gpName(gp), name, title: val('f-title'), owners: chk('own'), note: val('f-note'), phone: val('f-phone'), mail: val('f-mail'), last: val('f-last'), ...stamp() };
+      closeSheet(); if(s.id) await updateDoc(ref('contacts', s.id), d); else await addDoc(col('contacts'), d);
+    } else if(kind === 'action'){
+      const text = val('f-text'); if(!text) return toast('Item is required'); const gp = val('f-gp');
+      const d = { gp, gpn: gp ? gpName(gp) : '', text, owners: chk('own'), ...stamp() };
+      closeSheet(); if(s.id) await updateDoc(ref('actions', s.id), d); else await addDoc(col('actions'), { ...d, done: false });
+    } else if(kind === 'asset' || kind === 'asset-un' || kind === 'asset-off'){
+      const d = { gp: s.gp, gpn: gpName(s.gp), name: s.name, owners: chk('own'), memo: val('f-memo'), target: kind === 'asset' ? true : kind === 'asset-un' ? false : !!s.d.target, hidden: kind === 'asset-off' ? !s.d.hidden : !!s.d.hidden, ...stamp() };
+      if(kind === 'asset-off' && d.hidden) d.target = false;
+      closeSheet(); await setDoc(ref('assets', s.id), d);
+    } else if(kind === 'members'){
+      memSync(); const ms = s.d.map(m => ({ id: m.id, name: m.name.trim(), email: (m.email || '').trim().toLowerCase() })).filter(m => m.name);
+      if(ms.some(m => m.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m.email))) return toast('Check the email format');
+      closeSheet(); await updateDoc(doc(db, 'teams', TEAM), { members: ms, emails: ms.map(m => m.email).filter(Boolean) });
+    } else if(kind === 'rmgp'){
+      closeSheet(); if(G === s.gp) G = FD = ''; await deleteDoc(ref('gps', s.gp));
+    }
+    toast('Saved');
+  }catch(e){ fail(e); }
+}
+
+// ---- events
+document.addEventListener('input', e => {
+  if(e.target.id === 'gq'){ GQ = e.target.value.trim(); $('ddl').innerHTML = ddList(); }
+  if(e.target.id === 'fq'){ FQ = e.target.value.trim(); $('opts').innerHTML = optList(); }
+});
+document.addEventListener('change', e => { if(e.target.id === 'f-gp' && SHEET && SHEET.kind === 'meeting') $('f-ctw').innerHTML = ctPicks(e.target.value, []); });
+document.addEventListener('click', async e => {
+  const c = s => e.target.closest(s);
+  let x;
+  if(c('[data-in]')) return signInWithPopup(auth, new GoogleAuthProvider()).catch(err => toast('Sign-in failed: ' + (err.code || '')));
+  if(c('[data-out]')) return signOut(auth);
+  if(c('#sheet')){
+    if(x = c('[data-save]')) return save(x.dataset.save);
+    if(x = c('[data-del]')){ if(x.dataset.sure){ const s = SHEET; closeSheet(); return deleteDoc(ref(s.kind + 's', s.id)).then(() => toast('Deleted'), fail); } x.dataset.sure = 1; x.textContent = 'Tap again to delete'; return; }
+    if(c('[data-madd]')){ memSync(); SHEET.d.push({ id: 'm' + Date.now().toString(36), name: '', email: '' }); return drawSheet(); }
+    if(x = c('[data-mrm]')){ memSync(); SHEET.d.splice(+x.dataset.mrm, 1); return drawSheet(); }
+    if(c('[data-close]') || (e.target.classList.contains('ov') && SHEET.kind === 'rmgp')) return closeSheet();
+    return;
+  }
+  if(!TD) return;
+  if(c('[data-thm]')){ const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; document.documentElement.dataset.theme = t; try{ localStorage.setItem('covTheme', t); }catch(_){ } return draw(); }
+  if(x = c('[data-add]')){ const id = x.dataset.add; ADD = false; GQ = ''; G = id; FD = ''; F = 'all'; TAB = 'overview'; C.gps[id] = { id, n: gpName(id) }; draw(); window.scrollTo(0, 0); return setDoc(ref('gps', id), { n: gpName(id), ...stamp() }).catch(fail); }
+  if(x = c('[data-pick]')){ G = x.dataset.pick; FD = x.dataset.fd || ''; OPEN = false; FQ = ''; SHOWOFF = false; if(G && F !== 'all' && !gpOwners(G).includes(F)) F = 'all'; draw(); return window.scrollTo(0, 0); }
+  if(c('[data-addb]')){ ADD = !ADD; OPEN = false; GQ = ''; draw(); return focusPop(); }
+  if(c('[data-sel]')){ OPEN = !OPEN; ADD = false; FQ = ''; draw(); return focusPop(); }
+  if(c('.dd') || c('.pop')) return;
+  if(x = c('[data-j]')){ const t = $('s-' + x.dataset.j); if(t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  if(x = c('[data-tab]')){ TAB = x.dataset.tab; ADD = OPEN = false; return draw(); }
+  if(x = c('[data-of]')){ F = x.dataset.of; ADD = OPEN = false; if(G && F !== 'all' && !gpOwners(G).includes(F)) G = FD = ''; return draw(); }
+  if(x = c('[data-done]')){ const a = C.actions[x.dataset.done]; if(!a) return; return updateDoc(ref('actions', a.id), { done: !a.done, doneAt: a.done ? 0 : Date.now() }).catch(fail); }
+  if(c('[data-off]')){ SHOWOFF = !SHOWOFF; return draw(); }
+  if(x = c('[data-asset]')){ const gp = x.dataset.agp || G, r = pfRows(gp).find(r => r.id === x.dataset.asset); if(!r) return; return openSheet({ kind: 'asset', id: r.id, gp, name: r.name, d: r.a || {} }); }
+  if(x = c('[data-rmgp]')) return openSheet({ kind: 'rmgp', gp: x.dataset.rmgp });
+  if(x = c('[data-new]')){ const k = x.dataset.new; if(k === 'members') return openSheet({ kind: k, d: members().map(m => ({ ...m })) }); if(!boardGps().length) return; return openSheet({ kind: k, id: '', d: {} }); }
+  if(x = c('[data-edit]')){ const k = x.dataset.edit, d = C[k + 's'][x.dataset.id]; if(d) return openSheet({ kind: k, id: d.id, d }); return; }
+  if(x = c('[data-g]')){ G = x.dataset.g; FD = ''; ADD = OPEN = false; SHOWOFF = false; draw(); return window.scrollTo(0, 0); }
+  if(ADD || OPEN){ ADD = OPEN = false; draw(); }
+});
+document.addEventListener('keydown', e => { if(e.key === 'Escape'){ if(SHEET) closeSheet(); else if(ADD || OPEN){ ADD = OPEN = false; draw(); } } });
+
+// ---- data
+try{ const t = localStorage.getItem('covTheme'); if(t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; }catch(_){ }
+fetch('coverage.json?b=' + BUILD).then(r => r.json()).then(j => { L = j; L.gp.forEach(g => GPX[g.i] = g); draw(); }).catch(() => gate('<p>Could not load the ledger. Reload the page.</p>'));
+function stop(){ UNSUB.forEach(u => u()); UNSUB = []; TD = null; DENIED = false; COLS.forEach(k => C[k] = {}); }
+onAuthStateChanged(auth, u => {
+  stop(); USER = u; READY = true; SHEET = null; drawSheet(); draw();
+  if(!u) return;
+  UNSUB.push(onSnapshot(doc(db, 'teams', TEAM), s => {
+    if(!s.exists()){ DENIED = true; return draw(); }
+    const first = !TD; TD = s.data(); DENIED = false;
+    if(first) COLS.forEach(k => UNSUB.push(onSnapshot(col(k), q => { const o = {}; q.forEach(d => o[d.id] = { ...d.data(), id: d.id }); C[k] = o; draw(); }, err => { console.error(k, err); })));
+    draw();
+  }, () => { DENIED = true; TD = null; draw(); }));
+});
+</script>
+</body>
+</html>
