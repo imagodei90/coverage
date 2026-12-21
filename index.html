@@ -108,6 +108,7 @@ section{display:grid;gap:10px;min-width:0}
 .pf span.x{color:var(--fg)}
 .pf small{grid-column:1/4;font-size:12px;color:var(--dim);overflow-wrap:anywhere}
 .pf.off b{color:var(--dim)}
+.pf .tm{grid-column:1/4;font-style:normal;font-size:12px;color:var(--mut);overflow-wrap:anywhere}
 .tg{font-size:12px;color:var(--dim);padding:2px 8px;border:1px solid transparent;border-radius:6px;white-space:nowrap}
 .tg:hover{color:var(--fg)}
 .tg.on{color:var(--acc);border-color:var(--acc)}
@@ -156,7 +157,7 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChang
 import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp }
   from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
-const BUILD = '20261221_2040';
+const BUILD = '20261221_2119';
 const TEAM = new URLSearchParams(location.search).get('t') || 'ma';
 const app = initializeApp({
   apiKey: "AIzaSyCmo9gyAFNfRaSR0GdyJ2BmamhpzfYuQGE",
@@ -200,7 +201,7 @@ const boardGps = () => { const a = L.gp.filter(g => g.lp); list('gps').forEach(x
 const isAdded = g => !g.lp;
 const assetsOf = id => list('assets').filter(a => a.gp === id);
 const pfRows = id => { const g = GPX[id] || { pf: [] }; const seen = {};
-  const rows = g.pf.map(p => { seen[p[0]] = 1; return { id: p[0], name: p[1], yrs: p[2], stake: p[3], val: p[4], due: p[5], a: C.assets[p[0]] || null }; });
+  const rows = g.pf.map(p => { seen[p[0]] = 1; return { id: p[0], name: p[1], yrs: p[2], stake: p[3], val: p[4], full: p[5], due: p[6], a: C.assets[p[0]] || null }; });
   assetsOf(id).forEach(a => { if(!seen[a.id]) rows.push({ id: a.id, name: a.name, yrs: null, stake: '', val: '', due: 0, a, orphan: 1 }); });
   return rows; };
 const nT = id => assetsOf(id).filter(a => a.target).length;
@@ -214,7 +215,8 @@ const vis = () => boardGps().filter(g => (!G || g.i === G) && (F === 'all' || gp
 const en = g => g && g.e && g.e !== g.n ? g.e : '';
 const enS = g => en(g) ? ' <em class="en">' + esc(en(g)) + '</em>' : '';
 const kind = g => (g.lp ? '<small>LP</small>' : '');
-const meta = r => [r.yrs != null ? r.yrs.toFixed(1) + '년' : '', r.stake, r.val].filter(Boolean).join(' · ');
+const meta = r => r.yrs != null ? r.yrs.toFixed(1) + '년' : '';
+const terms = r => { const t = [r.stake ? '취득 ' + r.stake : '', r.val ? '거래금액 ' + r.val : '', r.full ? '100% 기준 ' + r.full : ''].filter(Boolean).join(' · '); return t ? '<em class="tm">' + esc(t) + '</em>' : ''; };
 const acts = () => { const cut = Date.now() - 7 * 864e5;
   return list('actions').filter(a => (!G || a.gp === G) && hit(a.owners) && (!a.done || (a.doneAt || 0) > cut))
     .sort((a, b) => (a.done ? 1 : 0) - (b.done ? 1 : 0) || (b.at && b.at.seconds || 9e12) - (a.at && a.at.seconds || 9e12)); };
@@ -238,7 +240,7 @@ const cards = () => { const v = vis(); return '<section class="blk" id="s-covera
     '<div class="st"><div><b>' + nT(g.i) + '</b>Targets</div><div><b>' + nDue(g.i) + '</b>Exit Due</div><div><b>' + sd(lastMeet(g.i)) + '</b>Last Meeting</div></div><div class="o">' + own(gpOwners(g.i)) + '</div></button>').join('') + '</div>'
   : '<div class="panel"><div class="empty">No GPs for this owner yet</div></div>') + '</section>'; };
 const pfRow = r => { const a = r.a || {}; return '<div class="pf' + (a.hidden ? ' off' : '') + '"><b>' + esc(r.name) + '</b><span class="' + (r.due ? 'x' : '') + '">' + esc(meta(r) || (r.orphan ? 'not in ledger' : '')) + '</span>' +
-  '<button class="tg' + (a.target ? ' on' : '') + '" data-asset="' + esc(r.id) + '">' + (a.target ? 'Target' : a.hidden ? 'Exited' : 'Add') + '</button>' +
+  '<button class="tg' + (a.target ? ' on' : '') + '" data-asset="' + esc(r.id) + '">' + (a.target ? 'Target' : a.hidden ? 'Exited' : 'Add') + '</button>' + terms(r) +
   (a.target || a.memo ? '<small>' + (a.target ? own(a.owners) : '') + (a.target && a.memo ? ' · ' : '') + esc(a.memo || '') + '</small>' : '') + '</div>'; };
 const pfList = id => { const rows = pfRows(id), on = rows.filter(r => !(r.a && r.a.hidden)), off = rows.filter(r => r.a && r.a.hidden);
   return (on.map(pfRow).join('') || '<div class="empty">No holdings in the ledger</div>') +
@@ -254,7 +256,7 @@ const detail = () => { const x = boardGps().find(g => g.i === G); const rows = p
     (isAdded(x) ? '<button class="back" data-rmgp="' + esc(G) + '" style="margin-left:auto">Remove GP</button>' : '') + '<button class="back" data-pick=""' + (isAdded(x) ? ' style="margin-left:0"' : '') + '>All GPs</button></div>' +
     '<div class="cols">' + sec('Portfolio', rows.length + ' holdings · ' + nDue(G) + ' exit due', '', pfList(G), 's-portfolio') + sec('Meeting Log', '', ['meeting', 'Log meeting'], mtList(G), 's-meetings') + sec('Contacts', '', ['contact', 'Add contact'], ctList(G), 's-contacts') + '</div></div>'; };
 const targets = () => sec('Targets', G ? gpName(G) : 'across all GPs', '', boardGps().filter(g => !G || g.i === G).map(g => { const r = pfRows(g.i).filter(r => r.a && r.a.target && hit(r.a.owners));
-  return r.length ? '<div class="grp">' + esc(g.n) + enS(g) + '</div>' + r.map(x => '<div class="pf"><b>' + esc(x.name) + '</b><span>' + esc(meta(x)) + '</span><button class="tg on" data-asset="' + esc(x.id) + '" data-agp="' + esc(g.i) + '">' + own(x.a.owners) + '</button>' + (x.a.memo ? '<small>' + esc(x.a.memo) + '</small>' : '') + '</div>').join('') : ''; }).join('') || '<div class="empty">No targets</div>');
+  return r.length ? '<div class="grp">' + esc(g.n) + enS(g) + '</div>' + r.map(x => '<div class="pf"><b>' + esc(x.name) + '</b><span>' + esc(meta(x)) + '</span><button class="tg on" data-asset="' + esc(x.id) + '" data-agp="' + esc(g.i) + '">' + own(x.a.owners) + '</button>' + terms(x) + (x.a.memo ? '<small>' + esc(x.a.memo) + '</small>' : '') + '</div>').join('') : ''; }).join('') || '<div class="empty">No targets</div>');
 const jump = a => '<div class="jump">' + a.map(j => '<button data-j="' + j[0] + '">' + j[1] + '</button>').join('') + '</div>';
 const VIEW = {
   overview: () => G ? jump([['actions','Action Items'],['portfolio','Portfolio'],['meetings','Meeting Log'],['contacts','Contacts']]) + actions() + detail()
